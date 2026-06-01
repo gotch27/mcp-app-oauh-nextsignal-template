@@ -1,0 +1,12 @@
+node_modules
+.next
+dist
+.env
+.env.local
+.env.*.local
+.mcp-use
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
