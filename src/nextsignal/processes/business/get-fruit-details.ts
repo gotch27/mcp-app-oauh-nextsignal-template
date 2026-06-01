@@ -1,4 +1,4 @@
-import { businessProcess, notFound, ok, validationFail, value } from "@gotch/nextsignal";
+import { businessProcess, notFound, ok, validationFail, value, type Result } from "@gotch/nextsignal";
 
 import { fruits, type Fruit } from "@/nextsignal/processes/data/fruits";
 
@@ -16,6 +16,6 @@ export const getFruitDetails = businessProcess<GetFruitDetailsInput, Fruit>({
       : validationFail("fruitId is required."),
   handle(_ctx, input) {
     const fruit = fruits.find((item) => item.id === input.fruitId);
-    return fruit ? value(fruit) : notFound(`Fruit not found: ${String(input.fruitId)}`);
+    return fruit ? value(fruit) : (notFound(`Fruit not found: ${String(input.fruitId)}`) as Result<Fruit>);
   },
 });

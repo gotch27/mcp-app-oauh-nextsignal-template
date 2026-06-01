@@ -64,7 +64,10 @@ function FruitDetails({ fruit }: { fruit?: Fruit }) {
 
 function FruitBoardDisplay() {
   const { props, metadata, isPending, theme } = useWidget<FruitBoardProps>();
-  const { callTool, data, isPending: isDetailPending } = useCallTool("get-fruit-details");
+  const { callTool, data, isPending: isDetailPending } = useCallTool<
+    { fruitId: string },
+    { structuredContent?: Fruit }
+  >("get-fruit-details" as string);
   const [selectedId, setSelectedId] = useState<string | undefined>();
 
   if (isPending || !props) {
